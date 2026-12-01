@@ -2,8 +2,11 @@
 
 
 
-if (preg_match('/\.(?:png|jpg|jpeg|gif|js|css)$/', $_SERVER["REQUEST_URI"])) {
-    return false;    // serve the requested resource as-is.
+$asset = realpath(__DIR__ . parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
+if (PHP_SAPI === 'cli-server' && $asset && is_file($asset)
+    && str_starts_with($asset, __DIR__ . DIRECTORY_SEPARATOR)
+    && preg_match('/\.(?:png|jpg|jpeg|gif|svg|ico|js|css|map)$/i', $asset)) {
+    return false;
 }
 
 
@@ -16,10 +19,11 @@ spl_autoload_register(function ($class) {
 
 use App\Router;
 
-require __DIR__ . '/../routes.php';
+session_start();
 require __DIR__ . '/../helpers.php';
+require __DIR__ . '/../routes.php';
 
-$router = new Router($_SERVER['REQUEST_URI']);
+$router = new Router($_SERVER['REQUEST_URI'], $_SERVER['REQUEST_METHOD']);
 $match = $router->match();
 if($match) {
     if(is_callable($match['action'])) {
@@ -31,5 +35,10 @@ if($match) {
         $controller->$method();
     }
 } else {
-    echo 404;
+    $allowed = $router->allowedMethods();
+    if ($allowed) {
+        header('Allow: ' . implode(', ', $allowed));
+        abort_request(405, 'This action does not support that request method.');
+    }
+    abort_request(404, 'Page not found.');
 }

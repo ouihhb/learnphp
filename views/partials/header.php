@@ -9,7 +9,7 @@
     name="author"
     content="Mark Otto, Jacob Thornton, and Bootstrap contributors" />
   <meta name="generator" content="Astro v5.13.2" />
-  <title><?= $title ?? 'Blog' ?></title>
+  <title><?= e($title ?? 'Blog') ?></title>
   <link
     rel="canonical"
     href="https://getbootstrap.com/docs/5.3/examples/blog/" />
@@ -19,7 +19,7 @@
   <link
     href="https://fonts.googleapis.com/css?family=Playfair+Display:700,900&display=swap"
     rel="stylesheet" />
-  <link href="blog.css" rel="stylesheet" />
+  <link href="/blog.css" rel="stylesheet" />
 </head>
 
 <body>
