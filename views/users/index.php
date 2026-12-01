@@ -14,6 +14,7 @@
                     <td><div class="d-flex flex-wrap gap-2">
                         <a class="btn btn-outline-primary btn-sm" href="/admin/users/view?id=<?= e($user->id) ?>">View</a>
                         <a class="btn btn-outline-secondary btn-sm" href="/admin/users/edit?id=<?= e($user->id) ?>">Edit</a>
+                        <?php include __DIR__ . '/delete.php'; ?>
                     </div></td>
                 </tr>
             <?php endforeach; ?>

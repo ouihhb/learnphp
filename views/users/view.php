@@ -14,6 +14,7 @@
     <div class="d-flex gap-2">
         <a class="btn btn-primary" href="/admin/users/edit?id=<?= e($user->id) ?>">Edit user</a>
         <a class="btn btn-outline-secondary" href="/admin/users">Back to users</a>
+        <?php include __DIR__ . '/delete.php'; ?>
     </div>
 </main>
 <?php include __DIR__ . '/../partials/footer.php'; ?>
