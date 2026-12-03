@@ -1,11 +1,17 @@
 <?php
 
+use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [PublicController::class, 'index']);
-Route::get('/buttons', [PublicController::class, 'buttons']);
+Route::get('/', [PublicController::class, 'index'])->name('home');
+Route::get('/buttons', [PublicController::class, 'buttons'])->name('buttons');
+Route::get('/posts/{post}', [PublicController::class, 'show'])->name('posts.show');
+
+Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
+    Route::resource('posts', PostController::class);
+});
 
 Route::get('/dashboard', function () {
     return view('dashboard');
