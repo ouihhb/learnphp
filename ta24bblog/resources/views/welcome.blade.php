@@ -8,8 +8,8 @@
                 <article class="card bg-base-200 shadow-sm">
                     <div class="card-body">
                         <time class="text-sm opacity-70" datetime="{{ $post->created_at->toIso8601String() }}">{{ $post->created_at->format('d.m.Y') }}</time>
-                        <h2 class="card-title break-all">{{ $post->title }}</h2>
-                        <p class="break-all">{{ Str::limit($post->body, 180) }}</p>
+                        <h2 class="card-title [overflow-wrap:anywhere]">{{ $post->title }}</h2>
+                        <p class="[overflow-wrap:anywhere]">{{ Str::limit($post->body, 180) }}</p>
                         <div class="card-actions justify-end pt-4">
                             <a class="btn btn-primary" href="{{ route('posts.show', $post) }}">Loe edasi</a>
                         </div>

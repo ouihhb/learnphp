@@ -22,7 +22,7 @@
                     @forelse ($posts as $post)
                         <tr>
                             <td>{{ $post->id }}</td>
-                            <td class="min-w-48 max-w-lg break-all">{{ $post->title }}</td>
+                            <td class="min-w-48 max-w-lg [overflow-wrap:anywhere]">{{ $post->title }}</td>
                             <td class="whitespace-nowrap">{{ $post->created_at->format('d.m.Y H:i') }}</td>
                             <td>
                                 <div class="flex gap-2">
