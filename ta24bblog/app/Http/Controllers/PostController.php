@@ -23,17 +23,19 @@ class PostController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(): View
     {
-        //
+        return view('admin.posts.create');
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StorePostRequest $request)
+    public function store(StorePostRequest $request): RedirectResponse
     {
-        //
+        Post::create($request->validated());
+
+        return redirect()->route('admin.posts.index')->with('status', 'Postitus lisatud');
     }
 
     /**
@@ -47,17 +49,19 @@ class PostController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Post $post)
+    public function edit(Post $post): View
     {
-        //
+        return view('admin.posts.edit', ['post' => $post]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdatePostRequest $request, Post $post)
+    public function update(UpdatePostRequest $request, Post $post): RedirectResponse
     {
-        //
+        $post->update($request->validated());
+
+        return redirect()->route('admin.posts.index')->with('status', 'Postitus muudetud');
     }
 
     /**
